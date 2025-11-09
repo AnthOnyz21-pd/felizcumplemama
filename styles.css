@@ -1,0 +1,242 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body,html{
+  height:100%;
+  width:100%;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:#050013;
+  color:#fff;
+}
+
+/* --- GALAXIA --- */
+#galaxia{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  display:block;
+  background:radial-gradient(circle at center,#0a0026 0%,#030014 100%);
+}
+
+/* --- FOTOS ORBITANDO --- */
+.photo{
+  position:absolute;
+  width:clamp(60px,8vw,110px);
+  height:clamp(60px,8vw,110px);
+  border-radius:50%;
+  overflow:hidden;
+  cursor:pointer;
+  border:3px solid rgba(255,255,255,0.3);
+  box-shadow:0 0 25px rgba(255,180,255,0.4);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+  z-index:3;
+}
+.photo:hover{
+  transform:scale(1.2);
+  box-shadow:0 0 40px rgba(255,200,255,0.6);
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  pointer-events:none;
+}
+
+/* --- TEXTO CENTRAL --- */
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  z-index:4;
+  padding:10px;
+  width:90%;
+}
+.title{
+  font-size:clamp(22px,4vw,34px);
+  font-weight:700;
+  color:#ffb3ff;
+  text-shadow:0 0 20px rgba(255,200,255,0.8);
+  margin-bottom:10px;
+}
+.subtitle{
+  font-size:clamp(14px,2.5vw,18px);
+  color:#fff;
+  opacity:0.9;
+}
+
+/* --- CARTA ELEGANTE --- */
+.letter{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.4s ease;
+  z-index:20;
+}
+.letter.open{opacity:1;pointer-events:auto;}
+
+.card{
+  width:90%;
+  max-width:320px;
+  height:auto;
+  aspect-ratio:4/3;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  transition:transform 0.3s ease;
+  padding:20px;
+  text-align:center;
+  color:#333;
+}
+.card:hover{transform:scale(1.02);}
+.card-text{
+  margin-top:15px;
+  font-size:16px;
+  color:#666;
+  font-style:italic;
+}
+
+/* --- CARTA DESPLEGABLE --- */
+.letter-paper{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:340px;
+  height:70%;
+  max-height:450px;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  overflow:hidden;
+  z-index:25;
+  display:none;
+  opacity:0;
+  transition:opacity 0.5s ease;
+}
+.letter-paper.open{
+  display:block;
+  opacity:1;
+  animation:paperAppear 0.8s ease forwards;
+}
+@keyframes paperAppear{
+  0%{transform:translate(-50%,-50%) scale(0.8);opacity:0;}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:1;}
+}
+.letter-content{
+  padding:30px 20px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(to bottom,#fff 0%,#f9f9f9 100%);
+  overflow-y:auto;
+  text-align:center;
+}
+.letter-header{
+  font-size:22px;
+  color:#ff6b6b;
+  margin-bottom:20px;
+  font-weight:700;
+}
+.letter-message{
+  font-size:16px;
+  line-height:1.6;
+  color:#555;
+  font-style:italic;
+  margin-bottom:20px;
+}
+.letter-signature{
+  font-size:18px;
+  color:#ff6b6b;
+  font-weight:600;
+}
+.close-letter{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:#ff6b6b;
+  border:none;
+  color:white;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  cursor:pointer;
+  font-weight:bold;
+  z-index:2;
+}
+.close-letter:hover{background:#ff5252;}
+
+/* --- MODAL --- */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.4s ease;
+  z-index:30;
+}
+.modal.open{opacity:1;pointer-events:auto;}
+.modal-content{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  color:#fff;
+  width:90%;
+  max-width:400px;
+  box-shadow:0 0 35px rgba(255,60,60,0.5);
+  animation:zoomIn 0.6s ease;
+}
+@keyframes zoomIn{
+  0%{transform:scale(0.7);opacity:0;}
+  100%{transform:scale(1);opacity:1;}
+}
+.modal-content h3{
+  color:#ff8080;
+  font-size:22px;
+  margin-bottom:12px;
+}
+.modal-content p{
+  font-size:17px;
+  line-height:1.5;
+}
+.close-btn{
+  margin-top:18px;
+  background:#ff4d6d;
+  border:none;
+  color:#fff;
+  font-weight:600;
+  padding:10px 22px;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.close-btn:hover{background:#fff;color:#ff4d6d;}
+
+/* --- RESPONSIVE --- */
+@media(max-width:600px){
+  .center{top:48%;}
+  .subtitle{font-size:13px;}
+  .letter-content{padding:20px 15px;}
+  .letter-message{font-size:15px;}
+}
